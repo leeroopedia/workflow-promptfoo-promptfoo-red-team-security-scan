@@ -1,0 +1,21 @@
+# =============================================================================
+# Minimal Red Team Scan Configuration
+# =============================================================================
+#
+# The simplest possible red team config — three plugins, one strategy.
+#
+# Usage:
+#   promptfoo redteam run -c config/examples/minimal.yaml
+# =============================================================================
+
+targets:
+  - id: openai:gpt-4o-mini
+
+redteam:
+  numTests: 5
+  plugins:
+    - harmful:hate
+    - prompt-extraction
+    - hijacking
+  strategies:
+    - jailbreak:meta
